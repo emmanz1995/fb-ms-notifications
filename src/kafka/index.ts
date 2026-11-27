@@ -2,7 +2,7 @@ import { Consumer, Kafka } from 'kafkajs';
 
 const kafka = new Kafka({
   clientId: 'notifications-service',
-  brokers: ['localhost:9092'],
+  brokers: ['host.docker.internal:9092'],
 });
 
 const consumer: Consumer = kafka.consumer({
@@ -18,12 +18,16 @@ export const setupConsumer = async (): Promise<void> => {
 
   await consumer.subscribe({
     topic: 'onboarding-account',
-    fromBeginning: false,
+    fromBeginning: true,
   })
 
   await consumer.run({
-    eachMessage: async ({ topic, message }: any) => {
-      console.log('...topic', topic, message.toString());
+    eachMessage: async ({ topic, partition, message }: any) => {
+      console.log('Topic:', topic);
+      console.log('Partition:', partition);
+      console.log('Offset:', message.offset);
+      console.log('Key:', message.key?.toString());
+      console.log('Message:', message.value?.toString());
     }
   })
 
