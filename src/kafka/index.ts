@@ -1,8 +1,8 @@
 import { Consumer, Kafka } from 'kafkajs';
 
 const kafka = new Kafka({
-  clientId: 'notifications-service',
-  brokers: ['host.docker.internal:9092'],
+  clientId: process.env.KAFKA_CLIENT_ID ?? "notifications-service",
+  brokers: [process.env.KAFKA_BROKERS ?? "localhost:9092"],
 });
 
 const consumer: Consumer = kafka.consumer({
