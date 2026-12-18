@@ -7,7 +7,7 @@ router.get('/', async (req: Request, res: Response) => {
   try {
     const notify = await notificationsService.createNotification();
     return res.status(201).send(notify);
-  } catch (err) {
+  } catch (err: any) {
     res.status(500).send({ errorMsg: err.message });
   }
 });
