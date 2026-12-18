@@ -18,7 +18,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node dist/index.js",
     "dev": "npx rimraf ./dist && npm run dist && node dist/index.js",
-    "dist": "tsc"
+    "dist": "tsc",
+    "format": "prettier --write '{src,tests}/**/*.ts'",
+    "format:verify": "prettier --list-different '{src,tests}/**/*.ts'"
   },
   "dependencies": {
     "cors": "^2.8.6",
@@ -32,6 +34,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
+    "prettier": "^3.10.3",
     "rimraf": "^6.1.4",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
