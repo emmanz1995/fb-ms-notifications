@@ -1,29 +1,14 @@
-import startClient from '../../redis';
-import { consumer } from '../../kafka';
+import { v4 as uuid } from 'uuid';
+import { redisClient } from '../../redis';
 
-const createNotification = async () => {
-  // kafka consumer event
-  let messageRes
-  await consumer.run({
-    eachMessage: async ({
-      topic,
-      partition,
-      message,
-    }: { topic: string; partition: number; message: any } | any) => {
-      console.log('Topic:', topic);
-      console.log('Partition:', partition);
-      console.log('Offset:', message.offset);
-      console.log('Key:', message.key?.toString());
-      console.log('Message:', message.value?.toString());
-      messageRes = JSON.parse(message.value?.toString());
-    },
-  });
-
-  // save the notification event in redis here...
-  const client = await startClient();
-
+const createNotification = async (messageRes: any) => {
+  const notification = {
+    id: uuid(),
+    ...messageRes,
+    createdAt: new Date().toISOString(),
+  };
   try {
-    await client.set('one', JSON.stringify(messageRes));
+    await redisClient.lPush('notifications', JSON.stringify(notification));
   } catch (err: any) {
     if (
       ['ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT', 'EAI_AGAIN'].includes(
@@ -31,11 +16,23 @@ const createNotification = async () => {
       )
     ) {
       console.error('Failed to connect to redis server', err);
-    };
+    }
     throw new Error('Failed to save notification');
+  }
+
+  return notification;
+};
+
+const getNotifications = async () => {
+  try {
+    return await redisClient.lRange('notification', 0, -1);
+  } catch (err: any) {
+    console.error('Failed to get notifications', err);
+    throw new Error('Failed to get notifications');
   }
 };
 
 export const notificationsService = {
   createNotification,
+  getNotifications,
 };

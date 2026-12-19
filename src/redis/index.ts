@@ -1,21 +1,20 @@
 import { createClient } from 'redis';
 
-const startClient = async () => {
-  const client = createClient({
-    url: process.env.REDIS_URL,
-  });
+export const redisClient = createClient({
+  url: process.env.REDIS_URL ?? 'redis://:your_password_here@redis:6379',
+});
 
-  client.on('error', err => {
-    console.error('Failed redis client', err);
-  });
+redisClient.on('error', err => {
+  console.error('Failed redis client', err);
+});
 
-  client.on('ready', () => {
-    console.log('Client ready!');
-  });
+redisClient.on('ready', () => {
+  console.log('Client ready!');
+});
 
-  await client.connect();
+export const startClient = async () => {
+  if (redisClient.isOpen) return;
 
-  return client;
+  await redisClient.connect();
+  console.log('Redis connected');
 };
-
-export default startClient;

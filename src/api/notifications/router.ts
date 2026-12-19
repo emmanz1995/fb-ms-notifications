@@ -5,13 +5,12 @@ const router = Router();
 
 router.get('/', async (req: Request, res: Response) => {
   try {
-    const notify = await notificationsService.createNotification();
-    return res.status(201).send(notify);
+    return res.status(200).send(await notificationsService.getNotifications());
   } catch (err: any) {
     res.status(500).send({ errorMsg: err.message });
   }
 });
 
-router.get('/', async (req: Request, res: Response) => {});
+router.get('/:id', async (req: Request, res: Response) => {});
 
-router.delete('/', async (req: Request, res: Response) => {});
+router.delete('/:id', async (req: Request, res: Response) => {});
