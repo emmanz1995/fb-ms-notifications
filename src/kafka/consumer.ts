@@ -3,7 +3,7 @@ import { consumer } from './index';
 import { notificationsService } from '../api/notifications/notifications.service';
 
 export const runNotificationConsumer = async (): Promise<void> => {
-  console.log('...I got here...')
+  console.log('...I got here...');
   await consumer.run({
     eachMessage: async ({
       message,
@@ -11,12 +11,12 @@ export const runNotificationConsumer = async (): Promise<void> => {
       partition,
     }: EachMessagePayload): Promise<void> => {
       try {
-        if (!message.value) {
-          console.warn('Received empty Kafka message');
-          return;
-        }
+        // if (!message.value) {
+        //   console.warn('Received empty Kafka message');
+        //   return;
+        // };
 
-        const event = JSON.parse(message.value as unknown as string);
+        const event = JSON.parse(message?.value as unknown as string);
         console.log('Kafka notification event:', {
           topic,
           partition,
@@ -27,7 +27,7 @@ export const runNotificationConsumer = async (): Promise<void> => {
       } catch (err: any) {
         console.error(err);
         throw new Error('Could not create notification');
-      }
+      };
     },
   });
 };
