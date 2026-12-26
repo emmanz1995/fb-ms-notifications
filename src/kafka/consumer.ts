@@ -11,11 +11,6 @@ export const runNotificationConsumer = async (): Promise<void> => {
       partition,
     }: EachMessagePayload): Promise<void> => {
       try {
-        // if (!message.value) {
-        //   console.warn('Received empty Kafka message');
-        //   return;
-        // };
-
         const event = JSON.parse(message?.value as unknown as string);
         console.log('Kafka notification event:', {
           topic,
