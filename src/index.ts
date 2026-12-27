@@ -1,8 +1,12 @@
 import { createServer } from 'node:http';
 import app from './app';
-import { disconnectConsumer, setupConsumer, consumer } from './kafka';
+import {
+  disconnectConsumer,
+  consumer,
+  setupConsumer,
+  ensureTopicsExist,
+} from './kafka';
 import { startClient } from './redis';
-import { runNotificationConsumer } from './kafka/consumer';
 
 const PORT = process.env.PORT || 8085;
 const server = createServer(app);
@@ -10,8 +14,24 @@ const server = createServer(app);
 (async () => {
   try {
     await startClient();
-    await setupConsumer();
-    await runNotificationConsumer();
+
+    await ensureTopicsExist();
+
+    await setupConsumer().catch((err: any) => console.error(err));
+
+    consumer.on(consumer.events.GROUP_JOIN, event => {
+      console.log('Kafka group joined:', event.payload);
+    });
+
+    consumer.on(consumer.events.CRASH, event => {
+      console.error('Kafka consumer crashed:', event.payload.error);
+    });
+
+    consumer.on(consumer.events.REBALANCING, event => {
+      console.log('Kafka consumer rebalancing:', event.payload);
+    });
+
+    // await runNotificationConsumer();
 
     const shutdown = async (): Promise<void> => {
       console.log('Shutting down notification service...');

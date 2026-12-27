@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
+import notificationsRouter from './api/notifications/router';
 
 const app = express();
 const options = {
@@ -15,5 +16,7 @@ app.get('/', (req: Request, res: Response) => {
     message: 'Notifications Service',
   });
 });
+
+app.use('/api/v1/notifications', notificationsRouter);
 
 export default app;
