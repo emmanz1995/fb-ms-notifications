@@ -41,7 +41,6 @@ export const setupConsumer = async (): Promise<void> => {
     fromBeginning: true,
   });
 
-  console.log('...I got here...');
   await consumer.run({
     eachMessage: async ({
       message,
