@@ -1,5 +1,5 @@
 import { createClient } from 'redis';
-import { GetNotifications } from "./repositories";
+import { GetNotifications } from './repositories';
 
 export const redisClient = createClient({
   url: process.env.REDIS_URL ?? 'redis://:your_password_here@redis:6379',
