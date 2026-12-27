@@ -25,7 +25,7 @@ const createNotification = async (messageRes: any) => {
 
 const getNotifications = async () => {
   try {
-    return await redisClient.lRange('notification', 0, -1);
+    return await redisClient.lRange('notifications', 0, -1);
   } catch (err: any) {
     console.error('Failed to get notifications', err);
     throw new Error('Failed to get notifications');
