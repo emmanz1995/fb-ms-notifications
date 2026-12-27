@@ -31,8 +31,6 @@ const server = createServer(app);
       console.log('Kafka consumer rebalancing:', event.payload);
     });
 
-    // await runNotificationConsumer();
-
     const shutdown = async (): Promise<void> => {
       console.log('Shutting down notification service...');
       server.close(async () => {
